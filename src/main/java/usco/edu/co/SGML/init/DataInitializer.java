@@ -42,19 +42,22 @@ public class DataInitializer implements CommandLineRunner {
         for (RoleName rn : RoleName.values()) {
             roleRepository.findByName(rn).orElseGet(() -> roleRepository.save(Role.builder().name(rn).build()));
         }
-        // Usuario admin
+        // Usuario admin con contraseña solicitada
         if (!userRepository.existsByUsername("admin")) {
             Role adminRole = roleRepository.findByName(RoleName.ADMIN).orElseThrow();
             User admin = User.builder()
                     .username("admin")
                     .email("admin@example.com")
-                    .password(passwordEncoder.encode("admin123"))
+                    .password(passwordEncoder.encode("Admin123!"))
                     .enabled(true)
                     .build();
             admin.getRoles().add(adminRole);
             userRepository.save(admin);
         }
-        // Usuarios base adicionales
+        // Usuario básico de pruebas 'user' con rol SOLICITANTE
+        ensureUser("user","user@example.com","User123!", RoleName.SOLICITANTE);
+
+        // Usuarios base adicionales (se mantienen)
         User oficina = ensureUser("oficina","oficina@example.com","oficina123", RoleName.OFICINA_MANTENIMIENTO);
         User programador = ensureUser("programador","programador@example.com","prog123", RoleName.JEFE_PROGRAMADOR);
         User operario = ensureUser("operario","operario@example.com","oper123", RoleName.OPERARIO);
