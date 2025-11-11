@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="header :: header"></div>
+<div class="container my-4">
+    <h3 class="mb-4">Resumen de Tickets</h3>
+    <div class="row g-3" id="cardsEstados">
+        <div class="col-6 col-md-4 col-lg-2" data-estado="NUEVO">
+            <div class="card border-secondary">
+                <div class="card-body p-2 text-center">
+                    <div class="text-secondary small">Nuevos</div>
+                    <div class="display-6" id="cnt-nuevo">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-estado="EN_VALIDACION">
+            <div class="card border-info">
+                <div class="card-body p-2 text-center">
+                    <div class="text-info small">En validación</div>
+                    <div class="display-6" id="cnt-en_validacion">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-estado="ASIGNADO">
+            <div class="card border-warning">
+                <div class="card-body p-2 text-center">
+                    <div class="text-warning small">Asignados</div>
+                    <div class="display-6" id="cnt-asignado">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-estado="EN_EJECUCION">
+            <div class="card border-primary">
+                <div class="card-body p-2 text-center">
+                    <div class="text-primary small">En ejecución</div>
+                    <div class="display-6" id="cnt-en_ejecucion">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-estado="SOLUCIONADO">
+            <div class="card border-success">
+                <div class="card-body p-2 text-center">
+                    <div class="text-success small">Solucionados</div>
+                    <div class="display-6" id="cnt-solucionado">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2" data-estado="CERRADO">
+            <div class="card border-dark">
+                <div class="card-body p-2 text-center">
+                    <div class="text-dark small">Cerrados</div>
+                    <div class="display-6" id="cnt-cerrado">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="my-4"/>
+    <h5>Acciones rápidas</h5>
+    <div class="btn-toolbar mb-3" role="toolbar">
+        <div class="btn-group me-2" role="group">
+            <a class="btn btn-sm btn-primary" th:href="@{/tickets/nuevo}">Crear Ticket</a>
+            <a class="btn btn-sm btn-outline-primary" th:href="@{/ordenes}">Órdenes</a>
+            <a class="btn btn-sm btn-outline-primary" th:href="@{/preventivos}">Preventivos</a>
+            <a class="btn btn-sm btn-outline-primary" th:href="@{/reportes}">Reportes</a>
+        </div>
+    </div>
+</div>
+<script>
+(async function cargar(){
+  const estados=['NUEVO','EN_VALIDACION','ASIGNADO','EN_EJECUCION','SOLUCIONADO','CERRADO'];
+  for(const e of estados){
+    try{const r=await fetch('/api/tickets/estado/'+e);if(r.ok){const data=await r.json();const id='cnt-'+e.toLowerCase().replace('_','_');const el=document.getElementById(id);if(el) el.textContent=data.length;}}catch(err){console.error(err);} }
+})();
+</script>
+<div th:replace="footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

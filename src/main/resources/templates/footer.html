@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div th:fragment="footer">
+    <footer class="bg-light text-center text-muted py-3 mt-4">
+        <div class="container">
+            © <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> Sistema de Gestión de Mantenimiento Locativo - USCO
+        </div>
+    </footer>
+</div>
+</body>
+</html>

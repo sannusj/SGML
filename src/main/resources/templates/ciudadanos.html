@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ciudadanos - SGML</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h2>Gestión de Ciudadanos</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre completo</th>
+        <th>Cédula</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ciudadano : ${ciudadanos}">
+        <td th:text="${ciudadano.id}"></td>
+        <td th:text="${ciudadano.nombreCompleto}"></td>
+        <td th:text="${ciudadano.cedula}"></td>
+        <td th:text="${ciudadano.direccion}"></td>
+        <td th:text="${ciudadano.telefono}"></td>
+        <td>
+            <a th:href="@{'/ciudadanos/editar/' + ${ciudadano.id}}">Editar</a>
+            <a th:href="@{'/ciudadanos/eliminar/' + ${ciudadano.id}}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn" th:href="@{/ciudadanos/nuevo}">Registrar nuevo ciudadano</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

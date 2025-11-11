@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal - SGML</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h2>Bienvenido, <span th:text="${#authentication.name}"></span></h2>
+
+<div class="menu">
+    <a th:href="@{/ciudadanos}">Gestión de Ciudadanos</a>
+    <a th:href="@{/reportes}">Gestión de Reportes</a>
+    <a th:href="@{/funcionarios}">Gestión de Funcionarios</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - SGML</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h2>Gestión de Reportes</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Ciudadano</th>
+        <th>Tipo de reporte</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="reporte : ${reportes}">
+        <td th:text="${reporte.id}"></td>
+        <td th:text="${reporte.ciudadano.nombreCompleto}"></td>
+        <td th:text="${reporte.tipo}"></td>
+        <td th:text="${reporte.descripcion}"></td>
+        <td th:text="${reporte.estado}"></td>
+        <td>
+            <a th:href="@{'/reportes/editar/' + ${reporte.id}}">Editar</a>
+            <a th:href="@{'/reportes/eliminar/' + ${reporte.id}}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn" th:href="@{/reportes/nuevo}">Registrar nuevo reporte</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

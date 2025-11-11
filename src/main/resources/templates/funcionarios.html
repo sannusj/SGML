@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionarios - SGML</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h2>Gestión de Funcionarios</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Cargo</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="funcionario : ${funcionarios}">
+        <td th:text="${funcionario.id}"></td>
+        <td th:text="${funcionario.nombre}"></td>
+        <td th:text="${funcionario.cargo}"></td>
+        <td th:text="${funcionario.email}"></td>
+        <td>
+            <a th:href="@{'/funcionarios/editar/' + ${funcionario.id}}">Editar</a>
+            <a th:href="@{'/funcionarios/eliminar/' + ${funcionario.id}}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn" th:href="@{/funcionarios/nuevo}">Registrar nuevo funcionario</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
